@@ -263,7 +263,9 @@
                         "format": "documentation",
                         "tokenize": 0
                     }
-                }
+                },
+                "enable_ajax_history": false,
+                "exclude_ajax_args": ""
             }
         },
         "block": {
@@ -279,7 +281,9 @@
                         "link_to_node": 1
                     }
                 },
-                "block_description": "Contrib Projects Documentation (all types)"
+                "block_description": "Contrib Projects Documentation (all types)",
+                "enable_ajax_history": false,
+                "exclude_ajax_args": ""
             }
         },
         "block_1": {
@@ -371,7 +375,9 @@
                         "1": "AND"
                     }
                 },
-                "title": "Contributed Module Documentation"
+                "title": "Contributed Module Documentation",
+                "enable_ajax_history": false,
+                "exclude_ajax_args": ""
             }
         },
         "block_2": {
@@ -463,7 +469,9 @@
                         "1": "AND"
                     }
                 },
-                "title": "Contributed Theme Documentation"
+                "title": "Contributed Theme Documentation",
+                "enable_ajax_history": false,
+                "exclude_ajax_args": ""
             }
         },
         "block_3": {
@@ -555,7 +563,9 @@
                         "1": "AND"
                     }
                 },
-                "title": "Contributed Layout Template Documentation"
+                "title": "Contributed Layout Template Documentation",
+                "enable_ajax_history": false,
+                "exclude_ajax_args": ""
             }
         }
     }
