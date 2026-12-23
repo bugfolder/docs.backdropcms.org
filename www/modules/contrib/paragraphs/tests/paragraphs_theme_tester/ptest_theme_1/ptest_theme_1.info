@@ -1,0 +1,10 @@
+name = Paragraphs test theme 1
+description = The simplest possible custom theme
+type = theme
+backdrop = 1.x
+hidden = TRUE
+
+; Added by Backdrop CMS packaging script on 2026-11-04
+project = paragraphs
+version = 1.x-1.4.0
+timestamp = 1793804254

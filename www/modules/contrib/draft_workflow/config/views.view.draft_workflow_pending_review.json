@@ -1,13 +1,13 @@
 {
     "_config_name": "views.view.draft_workflow_pending_review",
     "name": "draft_workflow_pending_review",
-    "description": "Lists nodes that have draft revisions newer than the current active revision.",
+    "description": "Lists content that has draft revisions newer than the current revision.",
     "module": "draft_workflow",
     "storage": 4,
     "tag": "draft_workflow",
     "disabled": false,
     "base_table": "node",
-    "human_name": "Pending Review",
+    "human_name": "Drafts",
     "core": "1.0",
     "display": {
         "default": {
@@ -156,9 +156,9 @@
                         "element_default_classes": 0,
                         "empty": "",
                         "hide_empty": 0,
-                        "empty_zero": 1,
+                        "empty_zero": 0,
                         "hide_alter_empty": 1,
-                        "type": "boolean",
+                        "type": "yes-no",
                         "type_custom_true": "Yes",
                         "type_custom_false": "No",
                         "not": 0
@@ -196,6 +196,28 @@
                         "group_type": "group",
                         "ui_name": "",
                         "label": "Draft note",
+                        "exclude": 0,
+                        "element_type": "",
+                        "element_class": "",
+                        "element_label_type": "",
+                        "element_label_class": "",
+                        "element_label_colon": 0,
+                        "element_wrapper_type": "",
+                        "element_wrapper_class": "",
+                        "element_default_classes": 0,
+                        "empty": "",
+                        "hide_empty": 0,
+                        "empty_zero": 0,
+                        "hide_alter_empty": 1
+                    },
+                    "draft_workflow_ready_for_review": {
+                        "id": "draft_workflow_ready_for_review",
+                        "table": "node",
+                        "field": "draft_workflow_ready_for_review",
+                        "relationship": "none",
+                        "group_type": "group",
+                        "ui_name": "",
+                        "label": "Review",
                         "exclude": 0,
                         "element_type": "",
                         "element_class": "",
@@ -284,7 +306,7 @@
                         "order": "DESC"
                     }
                 },
-                "title": "Pending Review",
+                "title": "Drafts",
                 "header": {
                     "area_text_custom": {
                         "id": "area_text_custom",
@@ -295,7 +317,7 @@
                         "ui_name": "",
                         "label": "",
                         "empty": false,
-                        "content": "These nodes have revisions that are ahead of the current (public) version.",
+                        "content": "This content has drafts that are newer than the current (public) revision.",
                         "tokenize": 0
                     }
                 },
@@ -309,7 +331,7 @@
                         "ui_name": "",
                         "label": "",
                         "empty": true,
-                        "content": "No content has revisions pending review.",
+                        "content": "No content has drafts.",
                         "tokenize": 0
                     }
                 },
@@ -329,6 +351,7 @@
                         "status": "status",
                         "changed": "changed",
                         "draft_workflow_latest_revision_log": "draft_workflow_latest_revision_log",
+                        "draft_workflow_ready_for_review": "draft_workflow_ready_for_review",
                         "revisions_link": "revisions_link"
                     },
                     "info": {
@@ -370,6 +393,11 @@
                             "separator": "",
                             "empty_column": 0
                         },
+                        "draft_workflow_ready_for_review": {
+                            "align": "",
+                            "separator": "",
+                            "empty_column": 0
+                        },
                         "revisions_link": {
                             "align": "",
                             "separator": "",
@@ -392,7 +420,7 @@
                 "path": "admin/content/drafts",
                 "menu": {
                     "type": "tab",
-                    "title": "Pending Review",
+                    "title": "Drafts",
                     "description": "",
                     "name": "management",
                     "weight": "10",

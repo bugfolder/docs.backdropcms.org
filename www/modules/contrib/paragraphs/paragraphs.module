@@ -144,9 +144,9 @@ function paragraphs_entity_info() {
     $return['paragraphs_item']['bundles'][$bundle->bundle] = array(
       'label' => $bundle->name,
       'admin' => array(
-        'path' => 'admin/structure/paragraphs/types/%paragraphs_bundle',
-        'real path' => 'admin/structure/paragraphs/types/' . strtr($machine_name, array('_' => '-')),
-        'bundle argument' => 4,
+        'path' => 'admin/structure/paragraphs/%paragraphs_bundle',
+        'real path' => 'admin/structure/paragraphs/' . strtr($machine_name, array('_' => '-')),
+        'bundle argument' => 3,
         'access arguments' => array('administer paragraphs bundles'),
       ),
     );
@@ -345,26 +345,20 @@ function paragraphs_permission() {
 function paragraphs_menu() {
   $items = array();
   $items['admin/structure/paragraphs'] = array(
-    'title' => 'Paragraphs',
-    'description' => 'Configure Paragraphs',
-    'page callback' => 'system_admin_menu_block_page',
-    'access arguments' => array('administer paragraphs bundles'),
+    'title' => 'Paragraphs types',
     'description' => 'Manage Paragraph types',
-    'file path' => 'core/modules/system',
-    'file' => 'system.admin.inc',
-  );
-
-  $items['admin/structure/paragraphs/types'] = array(
-    'title' => 'Paragraph types',
     'page callback' => 'paragraphs_admin_bundle_overview',
     'access arguments' => array('administer paragraphs bundles'),
-    'description' => 'Manage Paragraph types',
-    'type' => MENU_NORMAL_ITEM,
-    'weight' => -10,
     'file' => 'paragraphs.admin.inc',
   );
 
-  $items['admin/structure/paragraphs/types/add'] = array(
+  $items['admin/structure/paragraphs/list'] = array(
+    'title' => 'List Paragraphs types',
+    'type' => MENU_DEFAULT_LOCAL_TASK,
+    'weight' => -10,
+  );
+
+  $items['admin/structure/paragraphs/add'] = array(
     'title' => 'Add Paragraphs type',
     'page callback' => 'backdrop_get_form',
     'page arguments' => array('paragraphs_admin_bundle_form'),
@@ -373,34 +367,34 @@ function paragraphs_menu() {
     'file' => 'paragraphs.admin.inc',
   );
 
-  $items['admin/structure/paragraphs/types/%paragraphs_bundle'] = array(
+  $items['admin/structure/paragraphs/%paragraphs_bundle'] = array(
     'title' => 'Edit Paragraphs type',
     'title callback' => 'paragraphs_bundle_title_callback',
-    'title arguments' => array(4),
+    'title arguments' => array(3),
     'page callback' => 'backdrop_get_form',
-    'page arguments' => array('paragraphs_admin_bundle_form', 4),
+    'page arguments' => array('paragraphs_admin_bundle_form', 3),
     'access arguments' => array('administer paragraphs bundles'),
     'file' => 'paragraphs.admin.inc',
   );
 
-  $items['admin/structure/paragraphs/types/%paragraphs_bundle/configure'] = array(
+  $items['admin/structure/paragraphs/%paragraphs_bundle/configure'] = array(
     'title' => 'Configure',
     'type' => MENU_DEFAULT_LOCAL_TASK,
   );
 
-  $items['admin/structure/paragraphs/types/%paragraphs_bundle/clone'] = array(
+  $items['admin/structure/paragraphs/%paragraphs_bundle/clone'] = array(
     'title' => 'Clone Paragraphs type',
     'access arguments' => array('administer paragraphs bundles'),
     'page callback' => 'backdrop_get_form',
-    'page arguments' => array('paragraphs_admin_bundle_clone_create_form', 4),
+    'page arguments' => array('paragraphs_admin_bundle_clone_create_form', 3),
     'file' => 'paragraphs.type_clone.inc',
     'type' => MENU_VISIBLE_IN_BREADCRUMB,
   );
 
-  $items['admin/structure/paragraphs/types/%paragraphs_bundle/delete'] = array(
+  $items['admin/structure/paragraphs/%paragraphs_bundle/delete'] = array(
     'title' => 'Delete Paragraphs type',
     'page callback' => 'backdrop_get_form',
-    'page arguments' => array('paragraphs_admin_bundle_delete_form', 4),
+    'page arguments' => array('paragraphs_admin_bundle_delete_form', 3),
     'access arguments' => array('administer paragraphs bundles'),
     'type' => MENU_VISIBLE_IN_BREADCRUMB,
     'file' => 'paragraphs.admin.inc',
@@ -481,14 +475,14 @@ function paragraphs_admin_bar_map() {
     $type_keys[] = str_replace('_', '-', $key);
   }
   $map = array(
-    'admin/structure/paragraphs/types/%paragraphs_bundle' => array(
-      'parent' => 'admin/structure/paragraphs/types',
+    'admin/structure/paragraphs/%paragraphs_bundle' => array(
+      'parent' => 'admin/structure/paragraphs',
       'arguments' => array(
         array('%paragraphs_bundle' => $type_keys),
       ),
     ),
-    'admin/structure/paragraphs/types/%paragraphs_bundle/edit' => array(
-      'parent' => 'admin/structure/paragraphs/types/%paragraphs_bundle',
+    'admin/structure/paragraphs/%paragraphs_bundle/edit' => array(
+      'parent' => 'admin/structure/paragraphs/%paragraphs_bundle',
       'arguments' => array(
         array('%paragraphs_bundle' => $type_keys),
       ),
@@ -590,7 +584,7 @@ function paragraphs_form_field_ui_field_edit_form_alter(&$form, $form_state) {
 function paragraphs_field_edit_form_submit($form, &$form_state) {
   $instance = $form['#instance'];
   $destination = backdrop_get_destination();
-  $form_state['redirect'] = array('admin/structure/paragraphs/types/' . $instance['bundle'] . '/fields/' . $instance['field_name'] . '/delete', array('query' => $destination));
+  $form_state['redirect'] = array('admin/structure/paragraphs/' . $instance['bundle'] . '/fields/' . $instance['field_name'] . '/delete', array('query' => $destination));
 }
 
 /**
@@ -754,7 +748,7 @@ function paragraphs_field_instance_settings_form($field, $instance) {
   );
 
   if (!count($bundles)) {
-    $link = l(t('click here to add one'), 'admin/structure/paragraphs/types/add', array('query' => backdrop_get_destination()));
+    $link = l(t('click here to add one'), 'admin/structure/paragraphs/add', array('query' => backdrop_get_destination()));
     $element['allowed_bundles_explain'] = array(
       '#type' => 'markup',
       '#markup' => t('You did not add any Paragraph types yet, !clickhere.', array('!clickhere' => $link)),
@@ -777,7 +771,7 @@ function paragraphs_field_instance_settings_form($field, $instance) {
   );
   $element['fieldset']['content'] = array(
     '#pre' => '<p>',
-    '#markup' => t('To specify a default value, configure it via the regular default value setting of each field that is part of the Paragraph type. To do so, go to the <a href="!url">Manage fields</a> screen of the Paragraph type.', array('!url' => url('admin/structure/paragraphs/types'))),
+    '#markup' => t('To specify a default value, configure it via the regular default value setting of each field that is part of the Paragraph type. To do so, go to the <a href="!url">Manage fields</a> screen of the Paragraph type.', array('!url' => url('admin/structure/paragraphs'))),
     '#suffix' => '</p>',
   );
   return $element;
@@ -1501,7 +1495,7 @@ function theme_paragraphs_field_multiple_value_form(array $variables) {
 /**
  * Implements hook_theme().
  */
-function paragraphs_theme($existing, $type, $theme, $path) {
+function paragraphs_theme() {
   return array(
     'paragraphs_field_multiple_value_form' => array(
       'render element' => 'element',
@@ -1515,16 +1509,23 @@ function paragraphs_theme($existing, $type, $theme, $path) {
     'paragraphs_items' => array(
       'render element' => 'element',
       'template' => 'paragraphs-items',
-      'path' => $path . '/theme',
+      'path' => backdrop_get_path('module', 'paragraphs') . '/theme',
       'file' => 'paragraphs.theme.inc',
     ),
     'paragraphs_item' => array(
       'render element' => 'elements',
       'template' => 'paragraphs-item',
-      'path' => $path . '/theme',
+      'path' => backdrop_get_path('module', 'paragraphs') . '/theme',
       'file' => 'paragraphs.theme.inc',
     ),
   );
+}
+
+/**
+ * Implements hook_theme_registry_alter().
+ */
+function paragraphs_theme_registry_alter(&$theme_registry) {
+  unset($theme_registry['paragraphs_item']['base hook']);
 }
 
 /**
@@ -1653,11 +1654,11 @@ function paragraphs_bundle_copy_info() {
       'bundle_export_callback' => 'paragraphs_bundle_load',
       'bundle_save_callback' => 'paragraphs_bundle_save',
       'export_menu' => array(
-        'path' => 'admin/structure/paragraphs/types/export',
+        'path' => 'admin/structure/paragraphs/export',
         'access arguments' => 'administer content types',
       ),
       'import_menu' => array(
-        'path' => 'admin/structure/paragraphs/types/import',
+        'path' => 'admin/structure/paragraphs/import',
         'access arguments' => 'administer content types',
       ),
     ),
@@ -1705,12 +1706,9 @@ function paragraphs_modules_uninstalled($modules) {
 /**
  * Access callback for separate edit/sort/delete form.
  *
- * @param ParagraphsItemEntity $paragraphs_item
- *  The paragraphs item entity to check access for.
- *
- * @return bool
+ * @var ParagraphsItemEntity $paragraphs_item
  */
-function paragraphs_modal_admin_access(ParagraphsItemEntity $paragraphs_item) {
+function paragraphs_modal_admin_access($paragraphs_item) {
   $paragraphs_item->hostEntity();
   $host_entity_type = $paragraphs_item->hostEntityType();
   $instance = $paragraphs_item->instanceInfo();
@@ -1792,7 +1790,7 @@ function paragraphs_modal_admin_links($paragraphs_item) {
             'class' => array_merge(array('paragraphs-edit'), $classes),
             'data-dialog' => TRUE,
             'data-dialog-options' => json_encode(array(
-              'dialogClass' => 'paragraphs-admin-links-dialog',
+              'classes' => array('ui-dialog' => 'paragraphs-admin-links-dialog'),
               'width' => 700,
               'draggable' => TRUE,
             )),
@@ -1805,7 +1803,7 @@ function paragraphs_modal_admin_links($paragraphs_item) {
             'class' => array_merge(array('paragraphs-remove'), $classes),
             'data-dialog' => TRUE,
             'data-dialog-options' => json_encode(array(
-              'dialogClass' => 'paragraphs-admin-links-dialog',
+              'classes' => array('ui-dialog' => 'paragraphs-admin-links-dialog'),
               'width' => 700,
               'draggable' => TRUE,
             )),
@@ -1821,7 +1819,7 @@ function paragraphs_modal_admin_links($paragraphs_item) {
           'class' => array_merge(array('paragraphs-unpublish'), $classes),
           'data-dialog' => TRUE,
           'data-dialog-options' => json_encode(array(
-            'dialogClass' => 'paragraphs-admin-links-dialog',
+            'classes' => array('ui-dialog' => 'paragraphs-admin-links-dialog'),
             'width' => 700,
             'draggable' => TRUE,
           )),
@@ -1836,7 +1834,7 @@ function paragraphs_modal_admin_links($paragraphs_item) {
           'class' => array_merge(array('paragraphs-sort'), $classes),
           'data-dialog' => TRUE,
           'data-dialog-options' => json_encode(array(
-            'dialogClass' => 'paragraphs-admin-links-dialog',
+            'classes' => array('ui-dialog' => 'paragraphs-admin-links-dialog'),
             'width' => 700,
             'draggable' => TRUE,
           )),
@@ -1883,7 +1881,7 @@ function paragraphs_modal_admin_links($paragraphs_item) {
         'weight' => $weight,
       );
 
-      /** @var ParagraphsItemEntity $entity_shell */
+      /* @var $entity_shell ParagraphsItemEntity */
       $entity_shell = entity_create('paragraphs_item', array('bundle' => $machine_name, 'field_name' => $field_name));
       $entity_shell->setHostEntity($host_entity_type, $host_entity, $langcode, FALSE);
 
@@ -1909,7 +1907,7 @@ function paragraphs_modal_admin_links($paragraphs_item) {
               'class' => array_merge(array('paragraphs-add'), $classes),
               'data-dialog' => TRUE,
               'data-dialog-options' => json_encode(array(
-                'dialogClass' => 'paragraphs-admin-links-dialog',
+                'classes' => array('ui-dialog' => 'paragraphs-admin-links-dialog'),
                 'width' => 700,
                 'draggable' => TRUE,
               )),

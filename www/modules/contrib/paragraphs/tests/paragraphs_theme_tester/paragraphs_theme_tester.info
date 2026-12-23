@@ -1,0 +1,13 @@
+name = Paragraphs Theme Tester
+description = Enables test themes for testing.
+backdrop = 1.x
+type = module
+package = Paragraphs
+hidden = TRUE
+
+dependencies[] = paragraphs
+
+; Added by Backdrop CMS packaging script on 2026-11-04
+project = paragraphs
+version = 1.x-1.4.0
+timestamp = 1793804254
